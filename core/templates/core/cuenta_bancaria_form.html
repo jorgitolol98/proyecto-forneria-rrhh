@@ -1,0 +1,56 @@
+{% extends 'web/base.html' %}
+{% load static %}
+
+{% block title %}Formulario de Cuenta Bancaria{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">{% if object %}Editar Cuenta Bancaria{% else %}Crear Nueva Cuenta Bancaria{% endif %}</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {{ form.as_p }}
+
+                        <hr>
+                        
+                        <div class="d-flex justify-content-end">
+                            <a href="{% url 'cuenta_list' %}" class="btn btn-secondary me-2">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Guardar Cuenta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.card-body form p').forEach(p => {
+        const label = p.querySelector('label');
+        const input = p.querySelector('input, select, textarea');
+        
+        if (label && input) {
+            const div = document.createElement('div');
+            div.className = 'mb-3';
+            label.className = 'form-label';
+            if (input.tagName === 'SELECT') { input.className = 'form-select'; }
+            else if (input.type !== 'checkbox') { input.className = 'form-control'; }
+            div.appendChild(label);
+            div.appendChild(input);
+            p.replaceWith(div);
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'web/base.html' %}
+
+{% block title %}Añadir Nuevo Empleado{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">Añadir Nuevo Empleado</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <h5>1. Datos de la Cuenta (Login)</h5>
+                        <hr>
+                        {{ form2.as_p }}
+
+                        <h5 class="mt-4">2. Datos del Perfil (RRHH)</h5>
+                        <hr>
+                        {{ form.as_p }}
+
+                        <div class="d-flex justify-content-end mt-4">
+                            <a href="{% url 'empleado_list' %}" class="btn btn-secondary me-2">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Guardar Empleado
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('input, select').forEach(el => {
+        if (el.type !== 'checkbox') {
+            el.classList.add('form-control');
+        }
+    });
+</script>
+{% endblock %}

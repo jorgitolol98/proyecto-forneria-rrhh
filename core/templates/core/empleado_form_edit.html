@@ -1,0 +1,50 @@
+ {% extends 'web/base.html' %}
+
+{% block title %}Editar Empleado{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">Editar Datos RRHH de {{ object.user.username }}</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">
+                        Editando los datos del perfil de empleado. Para editar el nombre, email o contraseña,
+                        el usuario debe hacerlo desde su propio "Editar Perfil".
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {{ form.as_p }}
+
+                        <hr>
+                        
+                        <div class="d-flex justify-content-end">
+                            <a href="{% url 'empleado_list' %}" class="btn btn-secondary me-2">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Guardar Cambios
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('input, select').forEach(el => {
+        if (el.type !== 'checkbox') {
+            el.classList.add('form-control');
+        }
+    });
+</script>
+{% endblock %}

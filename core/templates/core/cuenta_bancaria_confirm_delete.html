@@ -1,0 +1,58 @@
+{% extends 'web/base.html' %}
+{% load static %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="display: none;">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Confirmar Eliminación</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="delete-form">
+                        {% csrf_token %}
+                        <p>¿Estás seguro de que deseas eliminar la cuenta bancaria (Banco: <strong>"{{ object.banco }}"</strong>) 
+                           del empleado <strong>"{{ object.empleado.user.get_full_name }}"</strong>?</p>
+                        <p class="text-danger">Esta acción no se puede deshacer.</p>
+                        
+                        <div class="d-flex justify-content-end">
+                            <a href="{% url 'cuenta_list' %}" class="btn btn-secondary me-2">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                Sí, Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: "¡No podrás revertir esto! Se eliminará la cuenta '{{ object.banco }}' de '{{ object.empleado.user.get_full_name }}'",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, ¡eliminar!',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById('delete-form').submit();
+            } else {
+                window.location.href = "{% url 'cuenta_list' %}";
+            }
+        });
+    });
+</script>
+{% endblock %}

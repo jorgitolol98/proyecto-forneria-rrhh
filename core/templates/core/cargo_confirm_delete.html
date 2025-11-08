@@ -1,0 +1,57 @@
+{% extends 'web/base.html' %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="display: none;">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Confirmar Eliminación</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="delete-form">
+                        {% csrf_token %}
+                        <p>¿Estás seguro de que deseas eliminar el cargo: <strong>"{{ object.nombre }}"</strong>?</p>
+                        
+                        <div class="d-flex justify-content-end">
+                            <a href="{% url 'cargo_list' %}" class="btn btn-secondary me-2">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                Sí, Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: "¡No podrás revertir esto! Se eliminará el cargo '{{ object.nombre }}'",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, ¡eliminar!',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Si el usuario confirma, enviamos el formulario oculto
+                document.getElementById('delete-form').submit();
+            } else {
+                // Si el usuario cancela, lo devolvemos a la lista
+                window.location.href = "{% url 'cargo_list' %}";
+            }
+        });
+    });
+</script>
+{% endblock %}
